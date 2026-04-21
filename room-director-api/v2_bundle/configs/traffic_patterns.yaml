@@ -1,0 +1,88 @@
+# Traffic Patterns Configuration
+# Defines common movement patterns per room type
+
+bedroom:
+  - origin: [0, 0]  # Door position (will be updated from room config)
+    destination: [5, 4]  # Approximate bed position (will be updated)
+    frequency: HIGH
+    importance: 0.9
+    min_width: 0.6  # meters
+    description: "Door to bed (nighttime navigation)"
+  
+  - origin: [5, 4]  # Bed
+    destination: [9, 0]  # Approximate bathroom
+    frequency: HIGH
+    importance: 0.8
+    min_width: 0.6
+    description: "Bed to bathroom"
+  
+  - origin: [0, 0]  # Door
+    destination: [9, 7]  # Approximate wardrobe
+    frequency: MEDIUM
+    importance: 0.6
+    min_width: 0.5
+    description: "Door to wardrobe"
+
+living_room:
+  - origin: [0, 0]  # Entry
+    destination: [5, 4]  # Approximate seating area
+    frequency: HIGH
+    importance: 0.8
+    min_width: 0.8
+    description: "Entry to seating area"
+  
+  - origin: [5, 4]  # Seating
+    destination: [9, 7]  # Approximate kitchen/dining
+    frequency: MEDIUM
+    importance: 0.6
+    min_width: 0.7
+    description: "Living to kitchen"
+  
+  - origin: [5, 4]  # Seating
+    destination: [5, 7]  # Approximate TV
+    frequency: MEDIUM
+    importance: 0.5
+    min_width: 0.6
+    description: "Seating to TV area"
+
+home_office:
+  - origin: [0, 0]  # Entry
+    destination: [5, 4]  # Approximate desk
+    frequency: HIGH
+    importance: 0.8
+    min_width: 0.7
+    description: "Entry to desk"
+  
+  - origin: [5, 4]  # Desk
+    destination: [9, 7]  # Approximate storage
+    frequency: MEDIUM
+    importance: 0.5
+    min_width: 0.6
+    description: "Desk to storage"
+
+default:
+  - origin: [0, 0]  # Entry
+    destination: [5, 4]  # Room center
+    frequency: MEDIUM
+    importance: 0.6
+    min_width: 0.6
+    description: "Entry to room center"
+
+# Entry zone requirements
+entry_zones:
+  bedroom:
+    min_size: [1.0, 1.0]  # meters
+    description: "Landing space at door"
+  
+  living_room:
+    min_size: [1.5, 1.5]
+    description: "Entry landing space"
+  
+  default:
+    min_size: [1.0, 1.0]
+    description: "Standard entry zone"
+
+
+
+
+

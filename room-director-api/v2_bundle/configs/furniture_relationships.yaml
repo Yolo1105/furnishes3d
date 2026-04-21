@@ -1,0 +1,130 @@
+# Furniture Relationships Configuration
+# Defines functional relationships between furniture items
+
+relationships:
+  # Desk + Chair (paired)
+  - primary: desk
+    dependent: chair
+    type: paired
+    distance_range: [0.4, 0.6]  # meters
+    relative_position: in_front
+    orientation: toward_primary
+    count: 1
+    conditional: true  # Only add if desk exists
+  
+  # Bed + Nightstands (flanking, symmetric)
+  - primary: bed
+    dependent: nightstand
+    type: flanking
+    distance_range: [0.0, 0.2]
+    relative_position: either
+    orientation: parallel
+    count: 2
+    symmetric: true
+    conditional: true
+  
+  # Sofa + Coffee Table (facing)
+  - primary: sofa
+    dependent: coffee_table
+    type: facing
+    distance_range: [0.4, 0.8]
+    relative_position: in_front
+    orientation: toward_primary
+    count: 1
+    conditional: true
+  
+  # TV Stand + Sofa (facing, for viewing)
+  - primary: tv_stand
+    dependent: sofa
+    type: facing
+    distance_range: [2.0, 3.0]
+    relative_position: opposing
+    orientation: toward_primary
+    count: 1
+    conditional: false  # Sofa might exist independently
+  
+  # Table + Chairs (surrounding)
+  - primary: table
+    dependent: chair
+    type: surrounding
+    distance_range: [0.6, 0.8]
+    relative_position: surrounding
+    orientation: toward_primary
+    count: 4
+    conditional: true
+  
+  # Dining Table + Dining Chairs
+  - primary: dining_table
+    dependent: chair
+    type: surrounding
+    distance_range: [0.6, 0.8]
+    relative_position: surrounding
+    orientation: toward_primary
+    count: 4
+    conditional: true
+  
+  # Bed + Wardrobe (grouped, not strict)
+  - primary: bed
+    dependent: wardrobe
+    type: grouped
+    distance_range: [1.0, 3.0]
+    relative_position: either
+    orientation: parallel
+    count: 1
+    conditional: false  # Wardrobe can exist independently
+  
+  # Sofa + Side Chairs (flanking)
+  - primary: sofa
+    dependent: chair
+    type: flanking
+    distance_range: [0.5, 1.5]
+    relative_position: either
+    orientation: toward_primary
+    count: 2
+    symmetric: true
+    conditional: false
+  
+  # Desk + Bookshelf (grouped)
+  - primary: desk
+    dependent: bookshelf
+    type: grouped
+    distance_range: [0.5, 2.0]
+    relative_position: either
+    orientation: parallel
+    count: 1
+    conditional: false
+
+# Relationship priorities (which relationships to enforce first)
+priorities:
+  - desk + chair  # High priority - desk is useless without chair
+  - bed + nightstand  # High priority - common bedroom setup
+  - sofa + coffee_table  # Medium priority - common living room
+  - table + chair  # High priority - table needs chairs
+  - tv_stand + sofa  # Medium priority - viewing relationship
+
+# Group placement rules (place as atomic units)
+group_placements:
+  - name: workspace
+    items: [desk, chair]
+    anchor: desk
+    dependents: [chair]
+  
+  - name: bedroom_set
+    items: [bed, nightstand, nightstand]
+    anchor: bed
+    dependents: [nightstand, nightstand]
+  
+  - name: living_room_set
+    items: [sofa, coffee_table]
+    anchor: sofa
+    dependents: [coffee_table]
+  
+  - name: dining_set
+    items: [table, chair, chair, chair, chair]
+    anchor: table
+    dependents: [chair, chair, chair, chair]
+
+
+
+
+

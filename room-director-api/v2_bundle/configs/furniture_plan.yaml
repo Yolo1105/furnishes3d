@@ -1,0 +1,81 @@
+furniture_list:
+  - instance_id: bed_0
+    type: bed
+    spec:
+      width: 2.0
+      height: 1.5
+    constraints:
+      must_touch_wall: true
+      avoid_door_zone: true
+      require_walkable: true
+
+  - instance_id: sofa_0
+    type: sofa
+    spec:
+      width: 2.0
+      height: 0.8
+    constraints:
+      must_touch_wall: true
+      avoid_door_zone: true
+      require_walkable: true
+
+  - instance_id: table_0
+    type: table
+    spec:
+      width: 1.5
+      height: 0.8
+    constraints:
+      avoid_door_zone: true
+      require_walkable: true
+
+  - instance_id: chair_0
+    type: chair
+    spec:
+      width: 0.6
+      height: 0.6
+    constraints: {}
+
+  - instance_id: wardrobe_0
+    type: wardrobe
+    spec:
+      width: 1.5
+      height: 0.6
+    constraints:
+      must_touch_wall: true
+      avoid_door_zone: true
+
+  - instance_id: coffee_table_0
+    type: coffee_table
+    spec:
+      width: 1.0
+      height: 0.5
+    constraints: {}
+
+  - instance_id: bookshelf_0
+    type: bookshelf
+    spec:
+      width: 1.0
+      height: 0.4
+    constraints:
+      must_touch_wall: true
+      avoid_door_zone: true
+
+  - instance_id: desk_0
+    type: desk
+    spec:
+      width: 1.2
+      height: 0.6
+    constraints:
+      must_face: window
+      must_touch_wall: true
+      avoid_door_zone: true
+      require_walkable: true
+
+  - instance_id: shoe_cabinet_0
+    type: shoe_cabinet
+    spec:
+      width: 1.0
+      height: 0.4
+    constraints:
+      must_touch_wall: true
+      avoid_door_zone: true

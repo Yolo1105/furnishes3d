@@ -1,0 +1,32 @@
+{
+  "rules": [
+    {
+      "type": "must_be_near",
+      "target": "bed",
+      "reference": "nightstand",
+      "max_dist": 1.5
+    },
+    {
+      "type": "must_face",
+      "target": "desk",
+      "reference": "window",
+      "angle_threshold": 45
+    },
+    {
+      "type": "must_be_near",
+      "target": "chair",
+      "reference": "table",
+      "max_dist": 1.0
+    },
+    {
+      "type": "must_touch_wall",
+      "target": "bookshelf"
+    },
+    {
+      "type": "must_be_near",
+      "target": "shoe_cabinet",
+      "reference": "door",
+      "max_dist": 1.0
+    }
+  ]
+}

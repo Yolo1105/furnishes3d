@@ -1,0 +1,45 @@
+# Room Purpose Templates
+# Defines furniture requirements per room purpose
+
+bedroom:
+  required:
+    - bed
+    - nightstand
+  optional:
+    - wardrobe
+    - dresser
+    - desk
+  counts:
+    nightstand: 2
+
+office:
+  required:
+    - desk
+    - chair
+  optional:
+    - bookshelf
+    - filing_cabinet
+  counts: {}
+
+nursery:
+  required:
+    - crib
+    - changing_table
+  optional:
+    - rocking_chair
+    - toy_storage
+  counts: {}
+
+living_room:
+  required:
+    - sofa
+  optional:
+    - coffee_table
+    - tv_stand
+    - armchair
+  counts: {}
+
+
+
+
+

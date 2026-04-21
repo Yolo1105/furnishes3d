@@ -1,0 +1,60 @@
+# Evaluation Weights Configuration
+# Defines weights for different evaluation dimensions
+
+weights:
+  walkability: 0.20
+  light_access: 0.15
+  space_efficiency: 0.15
+  relationship_quality: 0.20
+  aesthetic_balance: 0.15
+  traffic_flow: 0.10
+  feature_access: 0.05
+
+# Severity thresholds for issue prioritization
+severity_thresholds:
+  high: 0.3    # Score below 0.3 = high severity issue
+  medium: 0.5  # Score below 0.5 = medium severity
+  low: 0.7     # Score below 0.7 = low severity
+
+# Effort estimation rules
+effort_estimation:
+  trivial:
+    patterns:
+      - "move lamp"
+      - "small rotation"
+      - "shift small item"
+    effort_score: 1
+
+  easy:
+    patterns:
+      - "move chair"
+      - "rotate desk"
+      - "shift nightstand"
+    effort_score: 2
+
+  moderate:
+    patterns:
+      - "move desk"
+      - "shift bed"
+      - "rearrange corner"
+    effort_score: 3
+
+  hard:
+    patterns:
+      - "move bed"
+      - "move wardrobe"
+      - "major rearrangement"
+    effort_score: 5
+
+# Issue detection thresholds
+detection_thresholds:
+  narrow_passage: 0.6  # meters (below this is narrow)
+  far_from_window: 3.0  # meters (beyond this is far)
+  far_from_outlet: 2.0  # meters
+  poor_relationship_distance: 1.0  # meters (furniture pairs)
+  unbalanced_visual_weight: 0.7  # balance score threshold
+
+
+
+
+

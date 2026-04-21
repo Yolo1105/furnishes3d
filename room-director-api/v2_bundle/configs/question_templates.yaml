@@ -1,0 +1,130 @@
+# Question Templates - Pre-defined questions for common ambiguities
+# Used by ClarificationEngine to ask smart, context-aware questions
+
+question_templates:
+  # Furniture ambiguity
+  furniture_type:
+    ambiguous_seating:
+      question: "What type of seating would you like?"
+      options: ["sofa", "chairs", "armchair", "dining chairs"]
+      context: "User mentioned 'seating' but type is unclear"
+    
+    ambiguous_storage:
+      question: "What type of storage do you need?"
+      options: ["wardrobe", "bookshelf", "cabinet", "drawers"]
+      context: "User mentioned 'storage' but type is unclear"
+    
+    ambiguous_workspace:
+      question: "What kind of workspace do you need?"
+      options: ["desk", "table", "workstation"]
+      context: "User mentioned 'place to work' but type is unclear"
+  
+  # Spatial ambiguity
+  spatial_location:
+    corner:
+      question: "Which corner would you like?"
+      options: ["top-left", "top-right", "bottom-left", "bottom-right"]
+      context: "User mentioned 'corner' but didn't specify which one"
+      follow_up: "I can also suggest one based on your furniture type"
+    
+    wall:
+      question: "Which wall would you prefer?"
+      options: ["left wall", "right wall", "top wall", "bottom wall", "longest wall", "wall with window"]
+      context: "User mentioned 'wall' but didn't specify which one"
+    
+    window:
+      question: "Which window should it be near?"
+      options: ["left window", "right window", "top window", "bottom window", "any window"]
+      context: "Multiple windows in room, need to specify"
+    
+    center:
+      question: "Where should it be centered?"
+      options: ["center of room", "center of left wall", "center of right wall", "center of top wall", "center of bottom wall"]
+      context: "User mentioned 'center' but reference is unclear"
+  
+  # Quantity ambiguity
+  quantity:
+    seating_count:
+      question: "How many people need to be seated?"
+      options: ["2", "4", "6", "8+"]
+      context: "User mentioned 'seating for guests' but count is unclear"
+      affects: "Determines number of chairs or sofa size"
+    
+    furniture_count:
+      question: "How many {furniture_type} do you need?"
+      options: ["1", "2", "3+"]
+      context: "User didn't specify count for furniture"
+  
+  # Constraint ambiguity
+  constraints:
+    distance:
+      question: "How far from {reference} should it be?"
+      options: ["right next to (0.3m)", "close (0.5-1m)", "moderate (1-2m)", "far (2m+)"]
+      context: "User mentioned distance but it's vague"
+    
+    facing:
+      question: "What should {furniture_type} face?"
+      options: ["window", "door", "tv", "center of room", "another furniture"]
+      context: "User mentioned 'facing' but target is unclear"
+  
+  # Lifestyle ambiguity
+  lifestyle:
+    work_schedule:
+      question: "How often do you work from home?"
+      options: ["daily", "3-4 days/week", "occasionally", "rarely"]
+      context: "Affects desk placement and workspace setup"
+      affects: "Desk size, lighting requirements, quiet zone"
+    
+    entertaining_frequency:
+      question: "How often do you host guests?"
+      options: ["weekly", "monthly", "rarely", "never"]
+      context: "Affects seating and dining area requirements"
+      affects: "Number of chairs, table size, social zone"
+  
+  # Aesthetic ambiguity
+  aesthetic:
+    style:
+      question: "What style are you going for?"
+      options: ["minimalist", "cozy", "modern", "traditional", "eclectic"]
+      context: "User mentioned style but it's vague"
+      affects: "Furniture spacing, arrangement, density"
+    
+    density:
+      question: "How much furniture do you want?"
+      options: ["minimal (few items)", "moderate", "full (many items)"]
+      context: "Affects overall layout density"
+
+# Question priority levels (higher = ask first)
+question_priority:
+  critical:  # Must know to proceed
+    - furniture_type
+    - quantity.furniture_count
+  
+  important:  # Strongly affects layout
+    - spatial_location.corner
+    - spatial_location.wall
+    - constraints.distance
+  
+  helpful:  # Improves layout quality
+    - lifestyle.work_schedule
+    - aesthetic.style
+    - constraints.facing
+
+# Context-aware question generation rules
+context_rules:
+  # If user has mentioned furniture before, use it as context
+  use_previous_furniture: true
+  
+  # If room has specific features, mention them in questions
+  mention_room_features: true
+  
+  # Group related questions together
+  group_related: true
+  
+  # Limit questions per turn (avoid overwhelming user)
+  max_questions_per_turn: 3
+
+
+
+
+

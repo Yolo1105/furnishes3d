@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────
+ * Base — interior-studio's aesthetic (per Q3 decision)
+ * Cream palette, 12px UI, overflow-hidden for viewer.
+ * Applied to /, /planner, /generate, /budget routes.
+ * ───────────────────────────────────────────────────────────────── */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #FDF8F3;
+  color: #5C4A3A;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+/* Viewer-specific: lock overflow (3D canvas fills viewport).
+ * Added per-route in layout — not globally — so Generate/Budget can scroll. */
+body.viewer-route,
+body.planner-route {
+  overflow: hidden;
+}
+
+#__next {
+  height: 100%;
+}
+
+.no-focus-ring:focus {
+  outline: none;
+}
+
+.panel-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: #E8DDD0;
+  border-radius: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+ * Design tokens — interior-studio cream mapped to Room Director slots
+ * This makes Room Director's ported components (Generate, Budget)
+ * use our palette while keeping their Tailwind class strings unchanged.
+ * ───────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Core semantic tokens */
+  --background: #FDF8F3;
+  --foreground: #5C4A3A;
+
+  --radius: 0.375rem;
+
+  --primary: #5C4A3A;
+  --primary-foreground: #FDF8F3;
+
+  --secondary: #F5EDE1;
+  --secondary-foreground: #5C4A3A;
+
+  --muted: #EEE5D5;
+  --muted-foreground: #8A7461;
+
+  --accent: #C4915A;
+  --accent-foreground: #FDF8F3;
+
+  --card: #FFFFFF;
+  --card-foreground: #5C4A3A;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #5C4A3A;
+
+  --destructive: #B85C4A;
+  --destructive-foreground: #FDF8F3;
+
+  --border: #E8DDD0;
+  --input: #E8DDD0;
+  --ring: #C4915A;
+
+  --color-cream: #FDF8F3;
+
+  /* Room Director panel tokens — mapped to cream aesthetic */
+  --fur-accent: #C4915A;
+  --fur-accent-hover: #B17F46;
+  --fur-accent-light: #F0E1CD;
+  --fur-panel-bg: #FFFFFF;
+  --fur-text-primary: #5C4A3A;
+  --fur-text-secondary: #8A7461;
+  --fur-text-muted: #ADA093;
+  --fur-separator: #E8DDD0;
+  --fur-card: #FFFFFF;
+  --fur-card-border: #E8DDD0;
+
+  /* Font stack fallbacks (used when dedicated fonts aren't loaded) */
+  --font-inter: 'Plus Jakarta Sans', Inter, sans-serif;
+  --font-manrope: 'Plus Jakarta Sans', Inter, sans-serif;
+  --font-inter-tight: 'Plus Jakarta Sans', Inter, sans-serif;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+ * /studio route scope — shares the warm-tan color family with the
+ * rest of the app for visual cohesion (Phase 2.5 polish Turn 2).
+ *
+ * Studio uses a slightly richer/darker variant to match Room Director's
+ * original "design workbench" aesthetic, but the core primary accent
+ * and foreground colors stay in the same family so switching between
+ * /viewer and /studio doesn't feel like changing apps.
+ * ───────────────────────────────────────────────────────────────── */
+
+.director-studio-scope {
+  --background: #F5EDE1;           /* warmer cream, slightly richer than main */
+  --foreground: #3D2F22;            /* deep warm brown, same family as main #5C4A3A */
+  --primary: #3D2F22;
+  --primary-foreground: #FDF8F3;
+  --accent: #B17F46;                /* darker variant of main #C4915A */
+  --accent-foreground: #FDF8F3;
+  --card: #FFFFFF;
+  --card-foreground: #3D2F22;
+  --muted: #E8DDD0;
+  --muted-foreground: #6B5847;
+  --secondary: #EEE5D5;
+  --secondary-foreground: #3D2F22;
+  --border: #D9C9B5;                /* warmer than main #E8DDD0, same family */
+  --input: #D9C9B5;
+  --ring: #B17F46;
+  --destructive: #A54D3D;           /* warmer terracotta, same family as main */
+  --destructive-foreground: #FDF8F3;
+  --fur-accent: #B17F46;
+  --fur-accent-hover: #9B6A38;
+  --fur-accent-light: #E8D6C0;
+  --fur-panel-bg: #FFFFFF;
+  --fur-text-primary: #3D2F22;
+  --fur-text-secondary: #6B5847;
+  --fur-text-muted: #A3907D;
+  --fur-separator: #D9C9B5;
+  --fur-card: #FFFFFF;
+  --fur-card-border: #D9C9B5;
+}

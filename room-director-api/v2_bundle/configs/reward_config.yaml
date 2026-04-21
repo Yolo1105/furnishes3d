@@ -1,0 +1,40 @@
+clearance:
+  weight: 1.0
+  enabled: true
+
+alignment:
+  weight: 0.6
+  enabled: true
+
+rotation_bonus:
+  weight: 0.4
+  enabled: true
+
+window_bonus:
+  weight: 0.8
+  enabled: true
+
+path_score:
+  weight: 1.0
+  enabled: true
+
+relation_rewards:
+  near_weight: 0.7
+  face_weight: 0.5
+  enabled: true
+
+# 可选聚合指标（暂时保留以供 GA 优化）
+layout_score_weights:
+  bed_window_proximity: 1.0
+  chair_table_proximity: 1.0
+  furniture_spacing: 1.0
+  door_accessibility: 1.0
+  alignment: 1.0
+  space_utilization: 1.0
+
+symbolic_penalty:
+  enabled: true
+  weight: -1.0
+
+template_rules:
+  enabled: true

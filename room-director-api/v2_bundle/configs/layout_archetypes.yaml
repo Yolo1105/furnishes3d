@@ -1,0 +1,142 @@
+# Layout Archetypes Configuration
+# Proven interior design patterns per room type
+
+bedroom:
+  - name: centered_bed
+    description: "Bed centered on main wall with flanking nightstands"
+    priority: 1.0
+    rules:
+      - furniture_type: bed
+        position_constraint: centered_on_wall
+        target: longest_wall
+        priority: 1.0
+      
+      - furniture_type: nightstand
+        position_constraint: flanking
+        target: bed
+        distance_range: [0.0, 0.2]
+        priority: 0.8
+      
+      - furniture_type: dresser
+        position_constraint: opposite
+        target: bed
+        priority: 0.6
+      
+      - furniture_type: wardrobe
+        position_constraint: corner
+        priority: 0.5
+  
+  - name: corner_bed
+    description: "Bed in corner for more floor space"
+    priority: 0.7
+    rules:
+      - furniture_type: bed
+        position_constraint: corner
+        priority: 1.0
+
+living_room:
+  - name: focal_point
+    description: "Sofa facing focal point (TV/fireplace) with coffee table"
+    priority: 1.0
+    rules:
+      - furniture_type: sofa
+        position_constraint: facing
+        target: tv_stand
+        distance_range: [2.0, 3.0]
+        priority: 1.0
+      
+      - furniture_type: coffee_table
+        position_constraint: in_front
+        target: sofa
+        distance_range: [0.4, 0.8]
+        priority: 0.9
+      
+      - furniture_type: chair
+        position_constraint: flanking
+        target: sofa
+        priority: 0.6
+  
+  - name: conversation_area
+    description: "Multiple seating arranged for conversation"
+    priority: 0.8
+    rules:
+      - furniture_type: sofa
+        position_constraint: centered_on_wall
+        target: longest_wall
+        priority: 0.9
+      
+      - furniture_type: chair
+        position_constraint: facing
+        target: sofa
+        distance_range: [1.5, 2.5]
+        priority: 0.8
+
+home_office:
+  - name: window_desk
+    description: "Desk facing or perpendicular to window for natural light"
+    priority: 1.0
+    rules:
+      - furniture_type: desk
+        position_constraint: facing
+        target: window
+        priority: 1.0
+      
+      - furniture_type: chair
+        position_constraint: in_front
+        target: desk
+        distance_range: [0.4, 0.6]
+        priority: 0.9
+      
+      - furniture_type: bookshelf
+        position_constraint: behind
+        target: desk
+        priority: 0.6
+  
+  - name: wall_desk
+    description: "Desk against wall with storage behind"
+    priority: 0.7
+    rules:
+      - furniture_type: desk
+        position_constraint: centered_on_wall
+        target: longest_wall
+        priority: 1.0
+      
+      - furniture_type: bookshelf
+        position_constraint: behind
+        target: desk
+        priority: 0.7
+
+studio:
+  - name: zone_separation
+    description: "Separate sleeping and living zones"
+    priority: 1.0
+    rules:
+      - furniture_type: bed
+        position_constraint: corner
+        priority: 0.9
+      
+      - furniture_type: sofa
+        position_constraint: opposite
+        target: bed
+        priority: 0.8
+
+dining_room:
+  - name: centered_table
+    description: "Dining table centered with chairs around"
+    priority: 1.0
+    rules:
+      - furniture_type: dining_table
+        position_constraint: centered_on_wall
+        target: longest_wall
+        priority: 1.0
+      
+      - furniture_type: chair
+        position_constraint: surrounding
+        target: dining_table
+        distance_range: [0.6, 0.8]
+        priority: 0.9
+
+
+
+
+

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "wardrobe_0",
+    "type": "wardrobe",
+    "x": 7.5,
+    "y": 1.5,
+    "width": 2,
+    "height": 3,
+    "rotation": 0,
+    "status": "new",
+    "movability": "flexible",
+    "move_difficulty": "moderate"
+  },
+  {
+    "id": "nightstand_1",
+    "type": "nightstand",
+    "x": 1.5,
+    "y": 0.0,
+    "width": 1,
+    "height": 1,
+    "rotation": 0,
+    "status": "new",
+    "movability": "flexible",
+    "move_difficulty": "moderate"
+  },
+  {
+    "id": "chair_2",
+    "type": "chair",
+    "x": 1.0,
+    "y": 7.0,
+    "width": 1,
+    "height": 1,
+    "rotation": 0,
+    "status": "new",
+    "movability": "flexible",
+    "move_difficulty": "moderate"
+  },
+  {
+    "id": "nightstand_1000",
+    "type": "nightstand",
+    "x": 0.0,
+    "y": 7.0,
+    "width": 1,
+    "height": 1,
+    "rotation": 0,
+    "status": "new",
+    "movability": "flexible",
+    "move_difficulty": "moderate"
+  }
+]

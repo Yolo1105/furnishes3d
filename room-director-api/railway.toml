@@ -1,0 +1,24 @@
+# Railway deployment configuration for room-director-api
+#
+# Railway auto-detects the Dockerfile, but this file lets us tune
+# the startup command, healthcheck, and restart policy.
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+# Environment variables to set in Railway dashboard:
+#   ANTHROPIC_API_KEY=sk-ant-...
+#   CLAUDE_MODEL=claude-opus-4-7
+#   LOG_LEVEL=INFO
+#   ALLOWED_ORIGINS=https://your-nextjs-app.vercel.app
+#
+# Optional:
+#   RELOAD=false  (must be false in production)

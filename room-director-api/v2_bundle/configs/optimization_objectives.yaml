@@ -1,0 +1,146 @@
+# Optimization Objectives Configuration
+# Defines named optimization goals with dimension score weight mappings
+
+objectives:
+  # Spacious: Maximize open floor area and clear sightlines
+  spacious:
+    description: "Make the room feel more spacious and open"
+    dimension_weights:
+      space_efficiency: 0.35
+      walkability: 0.25
+      traffic_flow: 0.20
+      aesthetic_balance: 0.10
+      light_access: 0.05
+      relationship_quality: 0.03
+      feature_access: 0.02
+    focus_areas:
+      - "Maximize clear floor area"
+      - "Clear sightlines to room center"
+      - "Wide passages between furniture"
+  
+  # Natural Light: Optimize for natural light access
+  natural_light:
+    description: "Maximize natural light access for activities"
+    dimension_weights:
+      light_access: 0.40
+      space_efficiency: 0.20
+      walkability: 0.15
+      relationship_quality: 0.10
+      traffic_flow: 0.08
+      aesthetic_balance: 0.05
+      feature_access: 0.02
+    focus_areas:
+      - "Activity furniture near windows"
+      - "Clear paths to windows"
+      - "Avoid blocking light sources"
+  
+  # Conversation Flow: Optimize for social interaction
+  conversation_flow:
+    description: "Improve conversation and social interaction flow"
+    dimension_weights:
+      relationship_quality: 0.35
+      traffic_flow: 0.25
+      aesthetic_balance: 0.20
+      walkability: 0.10
+      space_efficiency: 0.05
+      light_access: 0.03
+      feature_access: 0.02
+    focus_areas:
+      - "Seating arranged to face each other"
+      - "Clear conversation zones"
+      - "Intimate spacing for groups"
+  
+  # Kid-Friendly: Safe and accessible for children
+  kid_friendly:
+    description: "Make the room safe and accessible for children"
+    dimension_weights:
+      walkability: 0.30
+      space_efficiency: 0.25
+      traffic_flow: 0.20
+      relationship_quality: 0.10
+      aesthetic_balance: 0.08
+      light_access: 0.05
+      feature_access: 0.02
+    focus_areas:
+      - "Clear play areas"
+      - "Safe furniture arrangement"
+      - "Wide pathways for movement"
+  
+  # Entertaining: Optimize for hosting and social events
+  entertaining:
+    description: "Optimize for hosting guests and social events"
+    dimension_weights:
+      traffic_flow: 0.30
+      space_efficiency: 0.25
+      relationship_quality: 0.20
+      walkability: 0.15
+      aesthetic_balance: 0.05
+      light_access: 0.03
+      feature_access: 0.02
+    focus_areas:
+      - "Flow from entry to seating"
+      - "Multiple conversation areas"
+      - "Clear serving surfaces"
+  
+  # Work from Home: Optimize for productivity
+  work_from_home:
+    description: "Optimize for work and productivity"
+    dimension_weights:
+      light_access: 0.35
+      relationship_quality: 0.25
+      walkability: 0.15
+      space_efficiency: 0.12
+      traffic_flow: 0.08
+      feature_access: 0.04
+      aesthetic_balance: 0.01
+    focus_areas:
+      - "Desk near windows for natural light"
+      - "Clear workspace boundaries"
+      - "Minimize distractions"
+  
+  # Storage Access: Maximize storage accessibility
+  storage_access:
+    description: "Prioritize easy access to storage furniture"
+    dimension_weights:
+      walkability: 0.30
+      relationship_quality: 0.25
+      traffic_flow: 0.20
+      space_efficiency: 0.15
+      feature_access: 0.05
+      aesthetic_balance: 0.03
+      light_access: 0.02
+    focus_areas:
+      - "Storage furniture easily accessible"
+      - "Clear paths to storage"
+      - "Functional over aesthetic"
+  
+  # Cozy: Create intimate, comfortable spaces
+  cozy:
+    description: "Create a cozy, intimate atmosphere"
+    dimension_weights:
+      aesthetic_balance: 0.30
+      relationship_quality: 0.25
+      space_efficiency: 0.20
+      walkability: 0.10
+      traffic_flow: 0.08
+      light_access: 0.05
+      feature_access: 0.02
+    focus_areas:
+      - "Grouped furniture arrangements"
+      - "Intimate spacing"
+      - "Visual harmony"
+
+# Default objective (balanced)
+default:
+  description: "Balanced optimization across all dimensions"
+  dimension_weights:
+    walkability: 0.20
+    light_access: 0.15
+    space_efficiency: 0.15
+    relationship_quality: 0.20
+    aesthetic_balance: 0.15
+    traffic_flow: 0.10
+    feature_access: 0.05
+
+
+

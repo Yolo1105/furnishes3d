@@ -1,0 +1,266 @@
+# Lifestyle Profiles - Maps lifestyle descriptions to furniture and constraints
+# Used by NLP layer to infer implicit requirements from user statements
+
+lifestyle_profiles:
+  work_from_home:
+    description: "User works from home, needs dedicated workspace"
+    furniture:
+      - type: desk
+        priority: high
+        constraints:
+          near_window: true
+          require_walkable: true
+          quiet_zone: true
+          min_door_distance: 2.0  # Away from distractions
+      - type: chair
+        priority: high
+        constraints:
+          must_be_adjacent_to: desk
+          ergonomic: true
+      - type: lamp
+        priority: medium
+        constraints:
+          near: desk
+    room_zones:
+      - name: work_zone
+        furniture: [desk, chair]
+        constraints:
+          separation_from_relaxation: true
+          preserve_quiet: true
+    implicit_constraints:
+      - preserve_floor_space_for_movement: true
+      - good_lighting_required: true
+      - minimize_distractions: true
+
+  yoga:
+    description: "User practices yoga or meditation"
+    furniture: []  # No specific furniture, but affects spacing
+    room_zones:
+      - name: exercise_zone
+        constraints:
+          clear_floor_space: 2.0  # meters minimum
+          avoid_clutter: true
+    implicit_constraints:
+      - preserve_floor_space: true
+      - min_clear_area: 2.0
+      - avoid_furniture_clustering: true
+
+  entertaining:
+    description: "User hosts guests/dinner parties"
+    furniture:
+      - type: sofa
+        priority: high
+        constraints:
+          require_walkable: true
+          grouping: true
+      - type: coffee_table
+        priority: high
+        constraints:
+          must_be_adjacent_to: sofa
+          min_distance: 0.5
+          max_distance: 1.0
+      - type: chair
+        priority: medium
+        count: 2
+        constraints:
+          grouping: true
+          near: sofa
+    room_zones:
+      - name: social_zone
+        furniture: [sofa, coffee_table, chair]
+        constraints:
+          conversation_circle: true
+          accessible_from_entrance: true
+    implicit_constraints:
+      - maximize_seating: true
+      - flow_from_kitchen: true
+      - clear_paths: true
+
+  reading:
+    description: "User enjoys reading"
+    furniture:
+      - type: chair
+        priority: high
+        constraints:
+          near_window: true
+          require_lighting: true
+          comfortable: true
+      - type: bookshelf
+        priority: medium
+        constraints:
+          must_be_adjacent_to: chair
+          max_distance: 2.0
+      - type: lamp
+        priority: medium
+        constraints:
+          near: chair
+    room_zones:
+      - name: reading_corner
+        furniture: [chair, bookshelf]
+        constraints:
+          quiet_zone: true
+          good_lighting: true
+    implicit_constraints:
+      - reading_light_required: true
+      - quiet_corner_preferred: true
+
+  gaming:
+    description: "User plays video games"
+    furniture:
+      - type: desk
+        priority: high
+        constraints:
+          require_walkable: true
+          cable_management: true  # Near outlet
+      - type: chair
+        priority: high
+        constraints:
+          must_be_adjacent_to: desk
+          ergonomic: true
+      - type: tv_stand
+        priority: medium
+        constraints:
+          near: desk
+          viewing_distance: 2.0
+    implicit_constraints:
+      - cable_management: true
+      - good_viewing_angle: true
+
+  pet:
+    description: "User has pets (dogs/cats)"
+    furniture: []  # Affects constraints, not furniture
+    implicit_constraints:
+      - avoid_tall_unstable_furniture: true
+      - floor_space_for_pets: true
+      - avoid_blocking_paths: true
+      - pet_safe_zones: true
+
+  child:
+    description: "User has children/toddlers"
+    furniture: []  # Affects safety constraints
+    implicit_constraints:
+      - safety_first: true
+      - avoid_sharp_corners: true
+      - stable_furniture_only: true
+      - no_tall_tippy_items: true
+      - child_accessible_zones: true
+
+  night_owl:
+    description: "User is a night owl (different sleep schedule)"
+    furniture:
+      - type: bed
+        constraints:
+          separation_zone: true
+          minimize_light_disturbance: true
+    room_zones:
+      - name: sleep_zone
+        constraints:
+          dark_corner_preferred: true
+          away_from_windows: false  # Can be near but with curtains
+    implicit_constraints:
+      - separate_sleep_zone: true
+      - minimize_disturbance: true
+
+  minimalist:
+    description: "User prefers minimalist aesthetic"
+    furniture: []  # Affects count and spacing
+    implicit_constraints:
+      - max_furniture_count: 5
+      - min_spacing: 1.5
+      - avoid_clutter: true
+      - clean_lines: true
+
+  cozy:
+    description: "User wants cozy, warm atmosphere"
+    furniture: []  # Affects arrangement
+    implicit_constraints:
+      - furniture_grouping: true
+      - conversation_circles: true
+      - warm_lighting_zones: true
+      - comfortable_spacing: 0.8  # Closer together
+
+# Furniture-specific implicit constraints
+furniture_implicit_constraints:
+  bed:
+    always_add:
+      - type: nightstand
+        count: 1
+        constraints:
+          must_be_adjacent_to: bed
+          side: either  # Can be left or right
+    constraints:
+      must_touch_wall: true
+      require_walkable: true
+      min_door_distance: 1.5
+      headboard_preferred: true
+
+  desk:
+    always_add:
+      - type: chair
+        count: 1
+        constraints:
+          must_be_adjacent_to: desk
+          facing: desk
+    constraints:
+      require_walkable: true
+      chair_clearance: 0.8
+      cable_access: true  # Near outlet if possible
+
+  sofa:
+    always_add:
+      - type: coffee_table
+        count: 1
+        constraints:
+          must_be_adjacent_to: sofa
+          min_distance: 0.4
+          max_distance: 0.8
+    constraints:
+      must_touch_wall: true
+      require_walkable: true
+      conversation_setup: true
+
+  wardrobe:
+    constraints:
+      must_touch_wall: true
+      door_clearance: 0.6  # Space for doors to open
+      avoid_blocking_paths: true
+
+  dining_set:
+    always_add:
+      - type: chair
+        count: 4
+        constraints:
+          must_be_adjacent_to: table
+          spacing: 0.6
+    constraints:
+      center_preferred: true
+      require_walkable: true
+      all_sides_accessible: true
+
+  tv_stand:
+    constraints:
+      must_touch_wall: true
+      facing_sofa: true
+      viewing_distance: 2.0
+      cable_management: true
+
+# Constraint priority levels
+constraint_priorities:
+  hard:  # Must be satisfied
+    - must_touch_wall
+    - require_walkable
+    - avoid_door_zone
+    - door_clearance
+    - collision_avoidance
+  
+  soft:  # Preferred but flexible
+    - near_window
+    - grouping
+    - quiet_zone
+    - aesthetic_alignment
+    - conversation_circle
+
+
+
+
+

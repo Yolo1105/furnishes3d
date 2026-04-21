@@ -1,0 +1,140 @@
+# Usage Zones Configuration
+# Defines how furniture is actually used - access sides, clearances, interaction arcs
+
+usage_zones:
+  # Bed - needs access from at least one long side
+  - furniture_type: bed
+    access_sides: [left, right]
+    clearances:
+      left: 0.6  # meters
+      right: 0.6
+    min_clearance_any_side: 0.6  # At least one side needs 60cm
+    approach_frequency:
+      left: HIGH
+      right: HIGH
+    description: "Bed needs access from at least one long side for getting in/out"
+  
+  # Desk - needs front access and back clearance for chair
+  - furniture_type: desk
+    access_sides: [front, back]
+    clearances:
+      front: 0.5  # Approach clearance
+      back: 0.8   # Chair pullback clearance
+    interaction_arc: 90  # 90° arc in front for chair
+    approach_frequency:
+      front: HIGH
+      back: HIGH
+    description: "Desk needs front access and back clearance for chair to roll back"
+  
+  # Wardrobe - needs front clearance for door swing
+  - furniture_type: wardrobe
+    access_sides: [front]
+    clearances:
+      front: 0.6  # Door swing clearance
+    approach_frequency:
+      front: HIGH
+    description: "Wardrobe needs front clearance for doors to open fully"
+  
+  # Chair - needs back clearance for pullout
+  - furniture_type: chair
+    access_sides: [back]
+    clearances:
+      back: 0.3  # Pullout clearance
+    approach_frequency:
+      back: MEDIUM
+    description: "Chair needs back clearance to pull out from desk/table"
+  
+  # Dining Chair - needs more back clearance
+  - furniture_type: dining_chair
+    access_sides: [back]
+    clearances:
+      back: 0.8  # Pullout for dining
+    approach_frequency:
+      back: HIGH
+    description: "Dining chair needs more back clearance for comfortable seating"
+  
+  # Sofa - needs front access
+  - furniture_type: sofa
+    access_sides: [front]
+    clearances:
+      front: 0.5  # Approach clearance
+    approach_frequency:
+      front: HIGH
+    description: "Sofa needs front access for sitting"
+  
+  # Table - needs clearance on all sides for chairs
+  - furniture_type: table
+    access_sides: [all_sides]
+    clearances:
+      all_sides: 0.6  # Chair pullout clearance
+    approach_frequency:
+      all_sides: MEDIUM
+    description: "Table needs clearance on all sides for chairs"
+  
+  # Dining Table - similar to table
+  - furniture_type: dining_table
+    access_sides: [all_sides]
+    clearances:
+      all_sides: 0.8  # More clearance for dining
+    approach_frequency:
+      all_sides: HIGH
+    description: "Dining table needs more clearance for comfortable dining"
+  
+  # TV Stand - needs front clearance for viewing
+  - furniture_type: tv_stand
+    access_sides: [front]
+    clearances:
+      front: 2.0  # Viewing distance
+    approach_frequency:
+      front: LOW  # Not for approach, for viewing
+    description: "TV stand needs front clearance for viewing distance"
+  
+  # Bookshelf - minimal clearance needed
+  - furniture_type: bookshelf
+    access_sides: [front]
+    clearances:
+      front: 0.3  # Minimal access for reaching
+    approach_frequency:
+      front: MEDIUM
+    description: "Bookshelf needs minimal front clearance for access"
+  
+  # Nightstand - minimal clearance
+  - furniture_type: nightstand
+    access_sides: [front]
+    clearances:
+      front: 0.2  # Minimal access
+    approach_frequency:
+      front: MEDIUM
+    description: "Nightstand needs minimal front clearance"
+  
+  # Coffee Table - needs clearance around for access
+  - furniture_type: coffee_table
+    access_sides: [all_sides]
+    clearances:
+      all_sides: 0.3  # Reach clearance
+    approach_frequency:
+      all_sides: MEDIUM
+    description: "Coffee table needs clearance around for reaching items"
+
+# Clearance priority levels
+clearance_priorities:
+  critical:  # Must be satisfied
+    - bed.min_clearance_any_side
+    - desk.back  # Chair pullback
+    - wardrobe.front  # Door swing
+    - dining_chair.back
+  
+  important:  # Strongly preferred
+    - desk.front
+    - sofa.front
+    - table.all_sides
+  
+  nice_to_have:  # Preferred but flexible
+    - bookshelf.front
+    - nightstand.front
+    - coffee_table.all_sides
+
+
+
+
+

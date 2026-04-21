@@ -1,0 +1,204 @@
+# Furniture Vocabulary Configuration
+# Maps user language to canonical furniture types and compound concepts
+
+synonyms:
+  bed:
+    - bed
+    - sleep
+    - sleeping
+    - mattress
+    - queen bed
+    - king bed
+    - twin bed
+    - full bed
+    - double bed
+    - place to sleep
+    - sleeping spot
+  
+  desk:
+    - desk
+    - workspace
+    - work area
+    - office
+    - workstation
+    - writing desk
+    - study desk
+    - work table
+    - place to work
+    - working area
+  
+  sofa:
+    - sofa
+    - couch
+    - settee
+    - loveseat
+    - sectional
+    - seating
+    - place to sit
+  
+  chair:
+    - chair
+    - seating
+    - armchair
+    - dining chair
+    - office chair
+    - side chair
+  
+  table:
+    - table
+    - dining table
+    - coffee table
+    - side table
+    - end table
+    - center table
+  
+  wardrobe:
+    - wardrobe
+    - closet
+    - armoire
+    - dresser
+    - storage
+    - place to store
+  
+  bookshelf:
+    - bookshelf
+    - shelf
+    - bookcase
+    - shelving
+    - book storage
+  
+  tv_stand:
+    - tv stand
+    - entertainment center
+    - tv cabinet
+    - media console
+    - television stand
+  
+  nightstand:
+    - nightstand
+    - bedside table
+    - night table
+    - bed table
+  
+  coffee_table:
+    - coffee table
+    - center table
+    - living room table
+  
+  dining_set:
+    - dining set
+    - dining table and chairs
+    - dining area
+
+# Compound concepts - phrases that imply multiple furniture items
+compounds:
+  reading_corner:
+    items:
+      - armchair
+      - bookshelf
+      - lamp
+    optional:
+      - side_table
+    description: "A cozy reading nook with seating and book storage"
+  
+  home_office:
+    items:
+      - desk
+      - office_chair
+    optional:
+      - bookshelf
+      - filing_cabinet
+    description: "Dedicated workspace for working from home"
+  
+  sleeping_area:
+    items:
+      - bed
+      - nightstand
+      - nightstand
+    optional:
+      - wardrobe
+    description: "Complete bedroom setup"
+  
+  entertainment_area:
+    items:
+      - tv_stand
+      - sofa
+      - coffee_table
+    optional:
+      - chair
+    description: "Living room entertainment setup"
+  
+  dining_space:
+    items:
+      - dining_table
+      - dining_chair
+      - dining_chair
+      - dining_chair
+      - dining_chair
+    description: "Dining area with table and chairs"
+  
+  work_station:
+    items:
+      - desk
+      - chair
+    optional:
+      - lamp
+      - bookshelf
+    description: "Basic workspace setup"
+
+# Ambiguous terms that need clarification
+ambiguous:
+  seating:
+    options:
+      - sofa
+      - chair
+      - armchair
+      - loveseat
+    clarification_prompt: "What kind of seating? A sofa, chairs, or armchair?"
+    default: sofa
+  
+  storage:
+    options:
+      - wardrobe
+      - dresser
+      - bookshelf
+      - cabinet
+    clarification_prompt: "What do you need to store? Clothes, books, or general items?"
+    default: wardrobe
+  
+  table:
+    options:
+      - coffee_table
+      - dining_table
+      - side_table
+    clarification_prompt: "What size table? Small side table, regular dining table, or coffee table?"
+    default: coffee_table
+
+# Size modifiers
+size_modifiers:
+  big:
+    - large
+    - big
+    - king
+    - queen
+    - full
+  small:
+    - small
+    - tiny
+    - compact
+    - mini
+  medium:
+    - medium
+    - regular
+    - standard
+
+# Quantity patterns
+quantity_patterns:
+  single: ["a", "an", "one", "single"]
+  multiple: ["two", "three", "four", "five", "several", "multiple", "many"]
+  pair: ["pair", "two", "couple"]
+
+
+
+
+

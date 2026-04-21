@@ -1,0 +1,38 @@
+[
+  {
+    "type": "wardrobe",
+    "x": 2.0,
+    "y": 9.0,
+    "rot": 270,
+    "success": true,
+    "reason": null,
+    "conflict": null
+  },
+  {
+    "type": "chair",
+    "x": 4.0,
+    "y": 8.5,
+    "rot": 90,
+    "success": false,
+    "reason": "overlap",
+    "conflict": "wardrobe"
+  },
+  {
+    "type": "chair",
+    "x": 1.5,
+    "y": 6.5,
+    "rot": 90,
+    "success": false,
+    "reason": "insufficient_clearance",
+    "conflict": "Back clearance 0.3m not met"
+  },
+  {
+    "type": "chair",
+    "x": 1.0,
+    "y": 6.0,
+    "rot": 180,
+    "success": true,
+    "reason": null,
+    "conflict": null
+  }
+]

@@ -1,0 +1,281 @@
+# Spatial Vocabulary Configuration
+# Maps spatial language to concrete constraints and positions
+
+# Spatial relation patterns
+relations:
+  near:
+    keywords:
+      - near
+      - next to
+      - beside
+      - close to
+      - by
+      - adjacent to
+    interpretation:
+      type: proximity
+      max_distance: 0.5  # meters
+      preferred_distance: 0.3
+  
+  away_from:
+    keywords:
+      - away from
+      - far from
+      - not near
+      - distant from
+      - separate from
+    interpretation:
+      type: distance
+      min_distance: 1.5  # meters
+      preferred_distance: 2.0
+  
+  touching:
+    keywords:
+      - against
+      - touching
+      - on
+      - by
+      - wall-mounted
+    interpretation:
+      type: contact
+      distance: 0.0
+  
+  facing:
+    keywords:
+      - facing
+      - toward
+      - pointing at
+      - oriented toward
+      - looking at
+    interpretation:
+      type: orientation
+      angle_tolerance: 45  # degrees
+  
+  corner:
+    keywords:
+      - corner
+      - in the corner
+      - corner area
+      - corner spot
+    interpretation:
+      type: position
+      positions:
+        - top-left
+        - top-right
+        - bottom-left
+        - bottom-right
+      default: any
+  
+  center:
+    keywords:
+      - center
+      - centered
+      - middle
+      - in the middle
+      - central
+    interpretation:
+      type: position
+      region: center
+      tolerance: 0.3  # meters from center
+  
+  side:
+    keywords:
+      - left
+      - right
+      - top
+      - bottom
+      - north
+      - south
+      - east
+      - west
+    interpretation:
+      type: position
+      reference_frame: door_entrance  # Default: facing into room from door
+
+# Target objects (what spatial relations refer to)
+targets:
+  window:
+    keywords:
+      - window
+      - windows
+    resolution:
+      - if_single: use_it
+      - if_multiple: largest_or_nearest
+      - clarification: "Which window? (north wall, south wall, etc.)"
+  
+  door:
+    keywords:
+      - door
+      - doors
+      - entrance
+      - entry
+    resolution:
+      - if_single: use_it
+      - if_multiple: main_entrance
+      - clarification: "Which door? (main entrance, bedroom door, etc.)"
+  
+  wall:
+    keywords:
+      - wall
+      - walls
+    resolution:
+      - if_single_mentioned: use_it
+      - if_ambiguous: longest_wall
+      - clarification: "Which wall? (north, south, east, west, or longest)"
+  
+  corner:
+    keywords:
+      - corner
+      - corners
+    resolution:
+      - if_specific: use_coordinates
+      - if_vague: infer_from_context
+      - clarification: "Which corner? (top-left, top-right, bottom-left, bottom-right)"
+
+# Distance qualifiers
+distance_qualifiers:
+  very_close:
+    terms:
+      - right next to
+      - touching
+      - adjacent
+    distance: 0.1  # meters
+  
+  close:
+    terms:
+      - close to
+      - near
+      - by
+    distance: 0.5  # meters
+  
+  moderate:
+    terms:
+      - not too close
+      - some distance
+      - a bit away
+    distance: 1.0  # meters
+  
+  far:
+    terms:
+      - far from
+      - away from
+      - distant
+    distance: 2.0  # meters
+  
+  very_far:
+    terms:
+      - very far
+      - opposite side
+      - other end
+    distance: 3.0  # meters
+
+# Adjustment magnitude
+adjustment_magnitude:
+  small:
+    terms:
+      - a bit
+      - slightly
+      - a little
+      - just a bit
+    distance: 0.3  # meters
+  
+  medium:
+    terms:
+      - more
+      - further
+      - some
+    distance: 0.5  # meters
+  
+  large:
+    terms:
+      - a lot
+      - much more
+      - significantly
+    distance: 1.0  # meters
+
+# Direction patterns
+directions:
+  left:
+    keywords:
+      - left
+      - leftward
+      - to the left
+    axis: x
+    direction: negative
+  
+  right:
+    keywords:
+      - right
+      - rightward
+      - to the right
+    axis: x
+    direction: positive
+  
+  up:
+    keywords:
+      - up
+      - forward
+      - toward window
+      - north
+    axis: y
+    direction: depends_on_orientation
+  
+  down:
+    keywords:
+      - down
+      - back
+      - toward door
+      - south
+    axis: y
+    direction: depends_on_orientation
+  
+  closer:
+    keywords:
+      - closer
+      - nearer
+      - move closer
+    type: relative
+    target: context_dependent
+  
+  away:
+    keywords:
+      - away
+      - further
+      - move away
+    type: relative
+    target: context_dependent
+
+# Vague spatial references that need resolution
+vague_references:
+  over_there:
+    pattern: "over there"
+    resolution: requires_context_or_clarification
+  
+  that_spot:
+    pattern: "that (corner|wall|area|spot)"
+    resolution: requires_reference_resolution
+  
+  other_side:
+    pattern: "the other (wall|side|corner)"
+    resolution: requires_reference_resolution
+  
+  somewhere:
+    pattern: "somewhere (in|around|near)"
+    resolution: requires_clarification
+
+# Reference frame definitions
+reference_frames:
+  door_entrance:
+    description: "Standing at main door, facing into room"
+    left: west
+    right: east
+    forward: north
+    back: south
+  
+  window_facing:
+    description: "Facing the window"
+    left: west
+    right: east
+    forward: window_direction
+    back: opposite_window
+
+

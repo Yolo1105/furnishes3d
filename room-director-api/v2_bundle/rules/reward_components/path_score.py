@@ -1,0 +1,17 @@
+from evaluation.pathfinder import DynamicPathFinder
+
+def compute_astar_path_score(room_grid, start, goal):
+    """
+    Computes a normalized path score between two points.
+    - Returns 1.0 if path exists and is short.
+    - Returns 0.0 if path is blocked.
+    """
+    pathfinder = DynamicPathFinder(room_grid)
+    pathfinder.update_layout([])  # 如果你不想考虑障碍物可以传空
+    path = pathfinder.find_path(start, goal)
+
+    if path:
+        length = len(path)
+        max_len = room_grid.width + room_grid.height
+        return max(0.0, 1.0 - (length / max_len))
+    return 0.0

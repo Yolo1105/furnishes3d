@@ -1,0 +1,51 @@
+room_config:
+  shape: "rectangle"
+  room_width: 6
+  room_height: 12
+  unit: "meter"
+  doors:
+    - [2.5, 0, 1, 1]
+    - [2.5, 11, 1, 1]
+  windows:
+    - [0, 5, 0.5, 1]
+    - [5.5, 5, 0.5, 1]
+  scoring_weights:
+    bed_window_proximity: 25
+    chair_table_proximity: 20
+    furniture_spacing: -15
+    door_accessibility: 35
+    alignment: 10
+
+furniture_plan:
+  furniture_list:
+    - instance_id: bed_0
+      type: bed
+      spec:
+        width: 1.8
+        height: 2.0
+      constraints:
+        must_touch_wall: true
+        avoid_door_zone: true
+    - instance_id: desk_0
+      type: desk
+      spec:
+        width: 1.0
+        height: 0.5
+      constraints:
+        must_touch_wall: true
+        avoid_door_zone: true
+    - instance_id: chair_0
+      type: chair
+      spec:
+        width: 0.5
+        height: 0.5
+      constraints: {}
+    - instance_id: wardrobe_0
+      type: wardrobe
+      spec:
+        width: 1.5
+        height: 0.5
+      constraints:
+        must_touch_wall: true
+        avoid_door_zone: true
+

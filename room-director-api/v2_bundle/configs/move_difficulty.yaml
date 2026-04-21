@@ -1,0 +1,54 @@
+# Move Difficulty Configuration
+# Defines practical difficulty of moving furniture
+
+furniture_difficulties:
+  # TRIVIAL: Very easy to move
+  trivial:
+    - lamp
+    - small_decor
+    - picture_frame
+    - small_plant
+  
+  # EASY: Easy to move
+  easy:
+    - chair
+    - side_table
+    - small_shelf
+    - floor_lamp
+  
+  # MODERATE: Moderate effort
+  moderate:
+    - desk
+    - nightstand
+    - bookshelf
+    - coffee_table
+    - tv_stand
+  
+  # HARD: Difficult to move
+  hard:
+    - bed
+    - sofa
+    - dining_table
+    - large_bookshelf
+  
+  # VERY_HARD: Very difficult to move
+  very_hard:
+    - wardrobe
+    - built_in
+    - piano
+    - large_cabinet
+
+# Distance multipliers (moving far = harder)
+distance_multipliers:
+  same_room: 1.0      # Moving within same room
+  nearby: 1.2         # Moving 1-3 meters
+  far: 1.5            # Moving 3-5 meters
+  very_far: 2.0       # Moving >5 meters
+
+# Default difficulty for unknown types
+default_difficulty: moderate
+
+
+
+
+

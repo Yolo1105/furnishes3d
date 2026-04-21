@@ -1,0 +1,226 @@
+# Aesthetic Profiles - Maps style descriptions to spacing and placement rules
+# Used by NLP layer to translate aesthetic preferences into measurable constraints
+
+aesthetic_profiles:
+  minimalist:
+    description: "Clean, uncluttered, minimal furniture"
+    spacing_rules:
+      min_spacing: 1.5  # meters between furniture
+      max_furniture_density: 0.3  # max 30% of room occupied
+      avoid_clustering: true
+      prefer_walls: true  # Furniture against walls, not floating
+    placement_preferences:
+      alignment: "strict"  # Align furniture to grid
+      symmetry: "preferred"  # Prefer symmetric arrangements
+      empty_zones: 2  # At least 2 empty zones
+    furniture_constraints:
+      max_furniture_count: 5
+      avoid_decorative_items: true
+      simple_shapes: true
+    visual_style:
+      clean_lines: true
+      geometric: true
+      uncluttered: true
+
+  cozy:
+    description: "Warm, inviting, comfortable atmosphere"
+    spacing_rules:
+      min_spacing: 0.8  # Closer together for intimacy
+      max_furniture_density: 0.6  # Can be more filled
+      furniture_grouping: true  # Group furniture for conversation
+      comfortable_spacing: 0.8
+    placement_preferences:
+      conversation_circles: true  # Arrange for face-to-face interaction
+      furniture_grouping: true
+      warm_zones: true  # Create cozy corners
+      avoid_isolation: true  # Don't isolate furniture
+    furniture_constraints:
+      prefer_soft_furniture: true
+      grouping_bonus: 0.3  # Reward furniture groups
+    visual_style:
+      warm_lighting_zones: true
+      intimate_arrangement: true
+      comfortable: true
+
+  modern:
+    description: "Contemporary, sleek, functional design"
+    spacing_rules:
+      min_spacing: 1.2
+      max_furniture_density: 0.5
+      geometric_arrangement: true
+    placement_preferences:
+      alignment: "moderate"
+      symmetry: "asymmetric_balance"  # Modern often uses asymmetry
+      functional_grouping: true
+    furniture_constraints:
+      prefer_functional: true
+      clean_geometry: true
+    visual_style:
+      sleek: true
+      functional: true
+      contemporary: true
+
+  traditional:
+    description: "Classic, balanced, symmetrical arrangement"
+    spacing_rules:
+      min_spacing: 1.0
+      max_furniture_density: 0.55
+      balanced_spacing: true
+    placement_preferences:
+      symmetry: "strong"  # Strong preference for symmetry
+      alignment: "strict"
+      formal_arrangement: true
+      center_focus: true  # Center pieces as focal points
+    furniture_constraints:
+      balanced_pairs: true  # Prefer pairs (two nightstands, etc.)
+      formal_grouping: true
+    visual_style:
+      balanced: true
+      symmetrical: true
+      classic: true
+
+  eclectic:
+    description: "Mixed styles, creative arrangement"
+    spacing_rules:
+      min_spacing: 1.0
+      max_furniture_density: 0.6
+      flexible_arrangement: true
+    placement_preferences:
+      symmetry: "none"  # No symmetry requirement
+      creative_grouping: true
+      mix_styles: true
+    furniture_constraints:
+      variety_preferred: true
+      flexible_constraints: true
+    visual_style:
+      creative: true
+      mixed: true
+      unique: true
+
+  open_and_airy:
+    description: "Spacious, uncluttered, breathable layout"
+    spacing_rules:
+      min_spacing: 2.0  # Much more spacing
+      max_furniture_density: 0.25  # Very low density
+      maximize_empty_space: true
+      avoid_clustering: true
+    placement_preferences:
+      spread_out: true
+      clear_sightlines: true
+      open_paths: true
+      minimal_furniture: true
+    furniture_constraints:
+      max_furniture_count: 4
+      prefer_smaller_items: true
+    visual_style:
+      spacious: true
+      breathable: true
+      uncluttered: true
+
+  cluttered:
+    description: "Full, busy, maximum utilization"
+    spacing_rules:
+      min_spacing: 0.5  # Very close
+      max_furniture_density: 0.7  # High density
+      maximize_utilization: true
+    placement_preferences:
+      fill_space: true
+      maximize_items: true
+    furniture_constraints:
+      no_max_count: true
+      efficient_packing: true
+    visual_style:
+      full: true
+      busy: true
+      maximum_use: true
+
+  feng_shui:
+    description: "Harmonious energy flow, balanced elements"
+    spacing_rules:
+      min_spacing: 1.0
+      max_furniture_density: 0.5
+      energy_flow: true
+    placement_preferences:
+      command_position: true  # Key furniture in "command position"
+      avoid_door_alignment: true  # Don't align with door
+      balance_elements: true
+      natural_flow: true
+    furniture_constraints:
+      avoid_sharp_corners: true
+      rounded_preferred: true
+      balance_yin_yang: true
+    visual_style:
+      harmonious: true
+      balanced_energy: true
+      natural_flow: true
+
+  scandinavian:
+    description: "Light, airy, functional, hygge-inspired"
+    spacing_rules:
+      min_spacing: 1.3
+      max_furniture_density: 0.4
+      light_and_airy: true
+    placement_preferences:
+      near_windows: true  # Maximize natural light
+      functional_grouping: true
+      cozy_corners: true
+    furniture_constraints:
+      prefer_light_colors: true  # Affects visual, not placement
+      functional_items: true
+    visual_style:
+      light: true
+      airy: true
+      hygge: true
+
+  industrial:
+    description: "Urban, raw, functional, open space"
+    spacing_rules:
+      min_spacing: 1.5
+      max_furniture_density: 0.45
+      open_space_preferred: true
+    placement_preferences:
+      functional_arrangement: true
+      open_zones: true
+      avoid_clutter: true
+    furniture_constraints:
+      prefer_functional: true
+      raw_materials: true  # Visual, not placement
+    visual_style:
+      urban: true
+      raw: true
+      functional: true
+
+# Style keyword mappings (for intent parser)
+style_keywords:
+  minimalist: ["minimalist", "minimal", "clean", "simple", "uncluttered", "sparse"]
+  cozy: ["cozy", "cosy", "warm", "inviting", "comfortable", "intimate", "snug"]
+  modern: ["modern", "contemporary", "sleek", "sleek design", "current"]
+  traditional: ["traditional", "classic", "formal", "conventional", "timeless"]
+  eclectic: ["eclectic", "mixed", "varied", "diverse", "creative"]
+  open_and_airy: ["open", "airy", "spacious", "breathable", "roomy", "uncluttered space"]
+  cluttered: ["cluttered", "full", "busy", "packed", "maximum use"]
+  feng_shui: ["feng shui", "fengshui", "harmonious", "balanced energy", "good energy flow"]
+  scandinavian: ["scandinavian", "scandi", "hygge", "nordic", "danish style"]
+  industrial: ["industrial", "urban", "loft", "warehouse style", "raw"]
+
+# Aesthetic constraint priorities
+aesthetic_priorities:
+  high:  # Strongly affects layout
+    - min_spacing
+    - max_furniture_density
+    - furniture_grouping
+    - symmetry
+  
+  medium:  # Moderately affects layout
+    - alignment
+    - empty_zones
+    - conversation_circles
+  
+  low:  # Subtle effects
+    - visual_style
+    - color_preferences
+
+
+
+
+

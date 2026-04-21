@@ -1,0 +1,56 @@
+room_config:
+  shape: "rectangle"
+  room_width: 12
+  room_height: 10
+  unit: "meter"
+  doors:
+    - [5, 0, 2, 1]
+  windows:
+    - [2, 9, 3, 1]
+    - [7, 9, 3, 1]
+  scoring_weights:
+    bed_window_proximity: 25
+    chair_table_proximity: 20
+    furniture_spacing: -15
+    door_accessibility: 35
+    alignment: 10
+
+furniture_plan:
+  furniture_list:
+    - instance_id: sofa_0
+      type: sofa
+      spec:
+        width: 2.4
+        height: 0.9
+      constraints:
+        must_touch_wall: true
+        avoid_door_zone: true
+    - instance_id: tv_stand_0
+      type: tv_stand
+      spec:
+        width: 1.8
+        height: 0.4
+      constraints:
+        must_touch_wall: true
+        avoid_door_zone: true
+    - instance_id: coffee_table_0
+      type: coffee_table
+      spec:
+        width: 1.2
+        height: 0.6
+      constraints:
+        avoid_door_zone: true
+    - instance_id: armchair_0
+      type: armchair
+      spec:
+        width: 0.9
+        height: 0.9
+      constraints: {}
+    - instance_id: bookshelf_0
+      type: bookshelf
+      spec:
+        width: 1.0
+        height: 0.4
+      constraints:
+        must_touch_wall: true
+

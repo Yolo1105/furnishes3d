@@ -1,0 +1,66 @@
+- name: Stage 1
+  step_threshold: 50
+  furniture_types: ['bed', 'nightstand', 'desk']
+  allow_rotation: false
+  reward_config:
+    wall_bonus: 0.0
+    path_clear_bonus: 0.0
+    path_block_penalty: 0.0
+    desk_window_weight: 0.2
+    nightstand_near_bed_bonus: 0.3
+    nightstand_far_penalty: -0.2
+    wardrobe_near_penalty: 0.0
+    wardrobe_far_bonus: 0.0
+    inter_item_too_close_penalty: 0.0
+    inter_item_close_penalty: 0.0
+    center_clutter_penalty_weight: 0.2
+    rotation_alignment_bonus: 0.5
+    rotation_misalignment_penalty: -0.5
+
+- name: Stage 2
+  step_threshold: 75
+  furniture_types: ['bed', 'nightstand', 'desk', 'sofa', 'table', 'wardrobe']
+  allow_rotation: true
+  reward_config:
+    wall_bonus: 0.1
+    path_clear_bonus: 0.1
+    path_block_penalty: -0.2
+    desk_window_weight: 0.3
+    nightstand_near_bed_bonus: 0.3
+    nightstand_far_penalty: -0.3
+    wardrobe_near_penalty: -0.2
+    wardrobe_far_bonus: 0.3
+    inter_item_too_close_penalty: -0.3
+    inter_item_close_penalty: -0.2
+    center_clutter_penalty_weight: 0.3
+    rotation_alignment_bonus: 0.6
+    rotation_misalignment_penalty: -0.6
+
+- name: Stage 3
+  step_threshold: 100
+  furniture_types:
+    - bed
+    - nightstand
+    - desk
+    - sofa
+    - table
+    - wardrobe
+    - chair
+    - coffee_table
+    - bookshelf
+    - shoe_cabinet
+  allow_rotation: true
+  reward_config:
+    wall_bonus: 0.2
+    path_clear_bonus: 0.2
+    path_block_penalty: -0.4
+    desk_window_weight: 0.4
+    nightstand_near_bed_bonus: 0.4
+    nightstand_far_penalty: -0.4
+    wardrobe_near_penalty: -0.3
+    wardrobe_far_bonus: 0.4
+    inter_item_too_close_penalty: -0.5
+    inter_item_close_penalty: -0.3
+    center_clutter_penalty_weight: 0.4
+    rotation_alignment_bonus: 0.7
+    rotation_misalignment_penalty: -0.7
